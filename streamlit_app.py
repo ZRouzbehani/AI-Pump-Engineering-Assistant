@@ -155,20 +155,6 @@ def safe_json(obj):
     return json.dumps(obj, indent=2, ensure_ascii=False, default=str)
 
 
-def make_excel_bytes(export_data):
-    try:
-        import pandas as pd
-    except ImportError as e:
-        raise RuntimeError("Install pandas and openpyxl to create Excel files.") from e
-    buffer = io.BytesIO()
-    with pd.ExcelWriter(buffer, engine="openpyxl") as writer:
-        pd.json_normalize(export_data.get("input", {}), sep=".").to_excel(writer, sheet_name="Inputs", index=False)
-        pd.json_normalize(export_data.get("result", {}), sep=".").to_excel(writer, sheet_name="Calculation Results", index=False)
-        pd.DataFrame(export_data.get("dashboard_metrics", [])).to_excel(writer, sheet_name="Dashboard Summary", index=False)
-    buffer.seek(0)
-    return buffer.getvalue()
-
-
 def make_pdf_bytes(pump_tag, metrics, report_text):
     try:
         from reportlab.lib import colors
@@ -571,18 +557,13 @@ if st.session_state.result:
               "hysys_case_modified": False, "hysys_case_saved": False}
     st.divider()
     st.markdown("### Export Results")
-    e1, e2, e3 = st.columns(3)
+    e1, e2 = st.columns(2)
     e1.download_button("Download JSON", safe_json(export), file_name=f"{pump_tag}_pump_results.json", mime="application/json", use_container_width=True)
     try:
-        e2.download_button("Download Excel", make_excel_bytes(export), file_name=f"{pump_tag}_pump_results.xlsx",
-                           mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", use_container_width=True)
-    except Exception:
-        e2.button("Excel export unavailable", disabled=True, use_container_width=True, help="Install pandas and openpyxl.")
-    try:
-        e3.download_button("Download PDF", make_pdf_bytes(pump_tag, metrics_for_export, report_text),
+        e2.download_button("Download PDF", make_pdf_bytes(pump_tag, metrics_for_export, report_text),
                            file_name=f"{pump_tag}_pump_results.pdf", mime="application/pdf", use_container_width=True)
     except Exception:
-        e3.button("PDF export unavailable", disabled=True, use_container_width=True, help="Install reportlab.")
+        e2.button("PDF export unavailable", disabled=True, use_container_width=True, help="Install reportlab.")
 
 # ----------------------------- 7. Pump Engineering Assistant ----------------
 st.divider()
