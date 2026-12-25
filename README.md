@@ -54,4 +54,4 @@ The HYSYS simulation case and API credentials are not included.
 ## Author
 Zeinab (NIKI) Rouzbehani
 
-Master's Degree in Process Design | 5+ Years of Experience in Oil & Gas
+Process Engineer | Process Simulation & Design | Engineering Automation 
