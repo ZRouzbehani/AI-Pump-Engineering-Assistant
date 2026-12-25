@@ -1,0 +1,36 @@
+
+# API keys and environment variables
+.env
+.env.*
+!.env.example
+
+# HYSYS simulation files
+*.hsc
+*.hfl
+*.bak
+
+# Python cache
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Temporary files
+*.log
+*.tmp
+
+# HYSYS backup files
+*.bk0
+*.hsc
+*.hfl
+
+# Generated project data
+extracted_data.json
+pump_extracted.json
+pump_normalized.json
+pump_reading.json
+process_pump_calculation_result.json
+pump_scenario_results.json
